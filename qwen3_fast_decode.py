@@ -11,13 +11,13 @@ Expected speedup: 0.13x → ~2x realtime on RTX 3080.
 import logging
 import time
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
 import torch
 import torch.nn.functional as F
 from transformers.cache_utils import Cache, CacheLayerMixin
 
-logger = logging.getLogger("echolab.qwen3_fast")
+logger = logging.getLogger("qwen3_fast_decode")
 
 
 # ---------------------------------------------------------------------------
@@ -239,10 +239,6 @@ class CUDAGraphDecoder:
             self.cp_num_layers, cp_kv_heads, cp_max_seq,
             cp_head_dim, self.device, self.dtype,
         )
-        self.cp_prefill_mask = torch.zeros(1, 1, 2, 2, device=self.device, dtype=self.dtype)
-        self.cp_prefill_mask[0, 0, 0, 1] = float('-inf')
-        self.cp_cache_positions = torch.arange(cp_max_seq, device=self.device)
-
         # Code predictor CUDA graph (projection + 5-layer decode step)
         self._cp_graph = None
         self._cp_graph_captured = False
@@ -408,10 +404,6 @@ class CUDAGraphDecoder:
 
     # ------------------------------------------------------------------
     # Code predictor (with CUDA graphs)
-    # ------------------------------------------------------------------
-
-    # ------------------------------------------------------------------
-    # Code predictor CUDA graph
     # ------------------------------------------------------------------
 
     def _cp_decode_body(self):

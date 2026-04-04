@@ -52,6 +52,7 @@ pip install -r requirements.txt
 
 ## Usage
 ```python
+import torch
 from qwen_tts import Qwen3TTSModel
 from qwen3_fast_decode import CUDAGraphDecoder
 
