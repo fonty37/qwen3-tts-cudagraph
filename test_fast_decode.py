@@ -1,9 +1,6 @@
 """Quick test: verify CUDAGraphDecoder produces audio."""
 import logging
-import os, sys, time
-os.environ.setdefault("TRITON_CACHE_DIR", "C:\\tc")
-os.environ.setdefault("TORCHINDUCTOR_CACHE_DIR", "C:\\tc")
-os.environ["HF_HOME"] = r"C:\EchoLab\models\huggingface"
+import time
 
 logging.basicConfig(level=logging.INFO, format="%(name)s %(message)s")
 

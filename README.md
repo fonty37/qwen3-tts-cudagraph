@@ -34,12 +34,23 @@ Key components:
 | File | Description |
 |------|-------------|
 | `qwen3_fast_decode.py` | Core engine: `StaticKVCache`, `CUDAGraphDecoder`, sampling |
-| `qwen3_fast_worker.py` | Sidecar worker for Echo Lab integration |
 | `test_fast_decode.py` | Standalone benchmark script |
 
-## Usage
+## Installation
 
-### Standalone
+```bash
+pip install torch transformers qwen-tts soundfile numpy
+```
+
+Or from the repo:
+
+```bash
+git clone https://github.com/fonty37/qwen3-tts-cudagraph.git
+cd qwen3-tts-cudagraph
+pip install -r requirements.txt
+```
+
+## Usage
 ```python
 from qwen_tts import Qwen3TTSModel
 from qwen3_fast_decode import CUDAGraphDecoder
@@ -86,4 +97,5 @@ The Qwen3-TTS pipeline has three stages per codec step:
 The code predictor runs 30 autoregressive steps per talker step (one per remaining codec group), using different embedding/lm_head weights for each step. The CUDA graph captures the shared transformer computation while leaving the per-step embedding lookup outside the graph.
 
 ## License
-MIT
+
+[MIT](LICENSE)
